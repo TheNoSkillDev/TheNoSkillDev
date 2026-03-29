@@ -161,6 +161,33 @@
         }
         .btn:hover { background: var(--primary-cyan); color: var(--bg-dark); box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-3px); }
 
+        /* VISITOR COUNTER */
+        .visitor-counter {
+            margin-top: 2rem;
+            display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+            color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px;
+        }
+        .visitor-counter .live-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--primary-cyan);
+            box-shadow: 0 0 8px var(--primary-cyan);
+            animation: livePulse 1.5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+        .visitor-counter #visit-count {
+            color: var(--primary-cyan);
+            font-size: 1rem;
+            font-weight: 800;
+            text-shadow: 0 0 8px var(--primary-dim);
+            min-width: 2ch;
+            transition: opacity 0.3s;
+        }
+
         /* ABOUT */
         .about-section { padding: 8rem 0; background-color: transparent; border-top: 1px solid rgba(255,255,255,0.02);}
         .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
@@ -260,6 +287,11 @@
             <h1 class="neon-title">TheNoSkillDev</h1>
             <div class="subtitle">Backend Programmer | Unreal Engine & C++ Developer</div>
             <a href="#projects" class="btn">View My Code</a>
+            <div class="visitor-counter">
+                <span class="live-dot"></span>
+                <span id="visit-count">—</span>
+                <span>people have visited this site</span>
+            </div>
         </div>
     </header>
 
@@ -404,6 +436,37 @@
                 top: `${posY}px`
             }, { duration: 100, fill: "forwards" });
         });
+
+        // Visitor Counter (counterapi.dev)
+        const NAMESPACE = 'thenoskilldev';
+        const KEY = 'portfolio-visits';
+        const BASE = `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`;
+        const countEl = document.getElementById('visit-count');
+
+        function formatCount(n) {
+            return n.toLocaleString();
+        }
+
+        async function fetchCount(increment) {
+            try {
+                const url = increment ? `${BASE}/up` : BASE;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && typeof data.count === 'number') {
+                    countEl.style.opacity = '0';
+                    setTimeout(() => {
+                        countEl.textContent = formatCount(data.count);
+                        countEl.style.opacity = '1';
+                    }, 200);
+                }
+            } catch (e) {
+                countEl.textContent = '—';
+            }
+        }
+
+        // Hit the counter once on load (increments), then poll every 30s (read-only)
+        fetchCount(true);
+        setInterval(() => fetchCount(false), 30000);
 
         // Scroll Animations
         document.addEventListener('DOMContentLoaded', () => {
