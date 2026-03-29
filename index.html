@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheNoSkillDev | Systems & Backend Programmer</title>
+    <style>
+        :root {
+            --bg-dark: #030508;
+            --bg-surface: rgba(10, 15, 24, 0.7);
+            --bg-card: rgba(13, 20, 32, 0.85);
+            --primary-cyan: #00ffff;
+            --primary-dim: rgba(0, 255, 255, 0.15);
+            --text-main: #e0fbfc;
+            --text-muted: #8b949e;
+            --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Hide default cursor to use the custom orb */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; cursor: none; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Grid Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(60px); }
+        }
+
+        /* Fast Custom Cursor */
+        .cursor-dot {
+            width: 6px; height: 6px; background-color: var(--primary-cyan);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
+            box-shadow: 0 0 10px var(--primary-cyan);
+            transform: translate(-50%, -50%);
+        }
+        .cursor-outline {
+            width: 30px; height: 30px; border: 1px solid rgba(0, 255, 255, 0.6);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998;
+            transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, background-color 0.15s;
+        }
+        a:hover ~ .cursor-outline, .btn:hover ~ .cursor-outline, iframe:hover ~ .cursor-outline {
+            width: 50px; height: 50px; background-color: rgba(0, 255, 255, 0.1); border-color: var(--primary-cyan);
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.3s; }
+        ul { list-style: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-cyan); }
+
+        h1, h2, h3 { font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: -0.02em; }
+        
+        .neon-title {
+            font-size: 4.5rem;
+            background: linear-gradient(90deg, #fff, var(--primary-cyan), #fff);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 5s linear infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            margin-bottom: 0.5rem;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section-title { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; color: #fff; position: relative; }
+        .section-title::after { 
+            content:''; display: block; width: 60px; height: 3px; 
+            background: var(--primary-cyan); margin: 15px auto 0; 
+            box-shadow: 0 0 15px var(--primary-cyan); 
+            border-radius: 2px;
+        }
+        .cyan { color: var(--primary-cyan); text-shadow: 0 0 8px var(--primary-dim); }
+
+        .hidden { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(3, 5, 8, 0.7);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            z-index: 100; border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 75px; }
+        .logo-text { font-weight: 900; font-size: 1.3rem; color: #fff; letter-spacing: 1px; }
+        .logo-text::before { content: '</>'; color: var(--primary-cyan); margin-right: 8px; font-weight: 400;}
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1.5px;}
+        .nav-links a:hover { color: var(--primary-cyan); text-shadow: 0 0 10px var(--primary-dim); }
+
+        /* HERO */
+        header {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+            background: radial-gradient(circle at center, rgba(0, 255, 255, 0.05) 0%, transparent 70%);
+        }
+        .hero-content { display: flex; flex-direction: column; align-items: center; }
+        
+        .profile-img {
+            width: 160px; height: 160px; border-radius: 50%;
+            border: 2px solid var(--primary-cyan); margin-bottom: 2rem;
+            box-shadow: 0 0 40px var(--primary-dim);
+            object-fit: contain; background-color: #000; padding: 5px;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .profile-img:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(0,255,255,0.4); }
+        
+        header .subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2.5rem; font-weight: 400; letter-spacing: 1px;}
+        
+        .btn {
+            display: inline-block; padding: 1rem 2.5rem; background: rgba(0, 255, 255, 0.05);
+            border: 1px solid var(--primary-cyan); color: var(--primary-cyan);
+            font-weight: 700; text-transform: uppercase; border-radius: 4px;
+            letter-spacing: 1.5px; font-size: 0.9rem;
+            transition: all 0.3s var(--ease); backdrop-filter: blur(5px);
+        }
+        .btn:hover { background: var(--primary-cyan); color: var(--bg-dark); box-shadow: 0 0 20px var(--primary-dim); transform: translateY(-3px); }
+
+        /* ABOUT */
+        .about-section { padding: 8rem 0; background-color: transparent; border-top: 1px solid rgba(255,255,255,0.02);}
+        .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+        .about-text p { margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.1rem; }
+        .stat-card { 
+            background: var(--bg-card); padding: 3rem 2rem; border-radius: 8px; 
+            border: 1px solid rgba(0,255,255,0.1); text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+        }
+        .stat-card h3 { color: var(--primary-cyan); font-size: 4rem; margin-bottom: 0.5rem; line-height: 1; text-shadow: 0 0 20px var(--primary-dim);}
+
+        /* PROJECTS */
+        .projects-section { padding: 8rem 0; }
+        
+        .project-card {
+            background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; padding: 3rem; margin-bottom: 3rem;
+            transition: all 0.4s var(--ease);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+        }
+        .project-card:hover { border-color: var(--primary-cyan); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,255,255,0.1); }
+        
+        .featured-project { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; }
+        
+        .video-container {
+            position: relative; padding-bottom: 56.25%; height: 0;
+            border-radius: 8px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            background-color: #000; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 10; }
+        
+        .meta-tags { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .badge { padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .badge.platform { background: rgba(0, 255, 255, 0.1); border: 1px solid var(--primary-cyan); color: var(--primary-cyan); }
+        .badge.genre { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+        .badge.solo { background: rgba(0, 255, 100, 0.1); border: 1px solid #00ff64; color: #00ff64; }
+        .badge.team { background: rgba(255, 165, 0, 0.1); border: 1px solid #ffa500; color: #ffa500; }
+        .badge.shipped { background: rgba(180, 0, 255, 0.1); border: 1px solid #b400ff; color: #e28cff; }
+        
+        .tech-tags { display: flex; gap: 0.5rem; margin: 1.5rem 0 2rem; flex-wrap: wrap; }
+        .tech-tags span { background: #000; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.75rem; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.05); }
+
+        .archived-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; }
+
+        /* NATURAL TIMELINE STATUS UI */
+        .status-block {
+            margin-top: 1.5rem; padding: 1rem 1.5rem;
+            border-left: 3px solid var(--primary-cyan);
+            background: rgba(0, 255, 255, 0.03);
+            border-radius: 0 8px 8px 0;
+        }
+        .status-line { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .status-line:last-child { margin-bottom: 0; }
+        .status-label { color: #fff; font-weight: 700; letter-spacing: 1px; margin-right: 0.5rem; text-transform: uppercase; font-size: 0.8rem;}
+
+        /* SKILLS */
+        .skills-section { padding: 8rem 0; background-color: transparent; border-top: 1px solid rgba(255,255,255,0.02);}
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; }
+        .skill-item {
+            background: var(--bg-card); padding: 2rem 1.5rem; border-radius: 8px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.03); transition: all 0.3s var(--ease); backdrop-filter: blur(10px);
+        }
+        .skill-item:hover { transform: translateY(-5px); border-color: var(--primary-cyan); box-shadow: 0 10px 20px var(--primary-dim); }
+        .skill-item h3 { font-size: 1.2rem; color: #fff; }
+
+        /* CONTACT */
+        .contact-section { padding: 8rem 0; text-align: center; }
+        .contact-value { font-size: 2.5rem; font-weight: 800; color: #fff; transition: color 0.2s; letter-spacing: 2px;}
+        .contact-value:hover { color: var(--primary-cyan); text-shadow: 0 0 20px var(--primary-dim);}
+
+        @media (max-width: 900px) {
+            .neon-title { font-size: 3rem; }
+            .about-grid, .featured-project { grid-template-columns: 1fr; gap: 3rem; }
+            .nav-links { display: none; }
+            .cursor-dot, .cursor-outline { display: none; } /* Disable cursor on mobile */
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo-text">TheNoSkillDev</div>
+            <ul class="nav-links">
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">My Work</a></li>
+                <li><a href="#skills">Tech Stack</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="container hero-content hidden">
+            <img src="TheNoSkillDevIcon.png" alt="TheNoSkillDev Logo" class="profile-img">
+            <h1 class="neon-title">TheNoSkillDev</h1>
+            <div class="subtitle">Backend Programmer | Unreal Engine & C++ Developer</div>
+            <a href="#projects" class="btn">View My Code</a>
+        </div>
+    </header>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title hidden">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text hidden">
+                    <p>I'm a 14-year-old backend and systems programmer. I opened Unreal Engine for the first time when I was 7, and I've been writing code and building game logic ever since. I've spent exactly half my life figuring out how to make software work.</p>
+                    <p>My focus is strictly on the logic side of development. Whether I'm stripping out heavy Blueprint nodes to rewrite them in clean C++, setting up multiplayer replication, or building out server infrastructure, I care about performance.</p>
+                    <p>I don't just drag and drop assets into a scene. I write the core architecture that actually makes the game run.</p>
+                </div>
+                <div class="stat-card hidden">
+                    <h3>7</h3>
+                    <p style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; font-weight: 700;">Years Coding</p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 15px;">Building logic and solving backend problems in UE5 since I was 7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title hidden">My Work</h2>
+            
+            <div class="project-card featured-project hidden">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/y4k5xobUUyo" title="PALMLOCK Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="project-details">
+                    <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">PALMLOCK</h3>
+                    <div class="meta-tags">
+                        <span class="badge platform">VR / PC</span>
+                        <span class="badge genre">Reaction Challenge</span>
+                        <span class="badge solo">Solo Project</span>
+                        <span class="badge shipped">Shipped</span>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">A solo VR reaction game I built and shipped. The biggest challenge here was writing custom physics-driven hand tracking and optimizing it enough to hit smooth framerates on standard hardware.</p>
+                    <div class="tech-tags">
+                        <span>Unreal Engine 5</span><span>C++</span><span>Physics Programming</span><span>VR Mechanics</span>
+                    </div>
+                    <a href="https://thenoskilldev.itch.io/palmlock" class="btn" target="_blank">Play on itch.io</a>
+                </div>
+            </div>
+
+            <h3 class="hidden" style="margin-top: 5rem; margin-bottom: 2rem; font-size: 1.8rem; text-align: center; color: #fff;">Development Archive</h3>
+            <div class="archived-grid">
+
+                <div class="project-card hidden" style="padding: 2.5rem;">
+                    <h3 class="cyan" style="font-size: 1.8rem; margin-bottom: 1rem;">World of the Exiled</h3>
+                    <div class="meta-tags">
+                        <span class="badge platform">PC</span>
+                        <span class="badge genre">Survival Horror</span>
+                        <span class="badge team">Team Project</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A multiplayer survival horror project. I spent my time here building out the client-server integration, handling network replication, and coding the underlying inventory mechanics.</p>
+                    <div class="tech-tags">
+                        <span>Backend Systems</span><span>Inventory Logic</span><span>Multiplayer</span>
+                    </div>
+                    <div class="status-block">
+                        <div class="status-line"><span class="status-label">Timeline:</span> <span style="color: var(--text-muted);">2022 &ndash; 2023</span></div>
+                        <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Wrapped up work on this to move over to Realm of Combat.</span></div>
+                    </div>
+                </div>
+                
+                <div class="project-card hidden" style="padding: 2.5rem;">
+                    <h3 class="cyan" style="font-size: 1.8rem; margin-bottom: 1rem;">Realm of Combat</h3>
+                    <div class="meta-tags">
+                        <span class="badge platform">VR / PC</span>
+                        <span class="badge genre">Multiplayer Combat</span>
+                        <span class="badge team">Team Project</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A multiplayer VR combat game. I handled the backend, specifically figuring out the networking infrastructure to make sure physics replicated smoothly across different clients.</p>
+                    <div class="tech-tags">
+                        <span>C++</span><span>Networking</span><span>Client-Server Arch</span>
+                    </div>
+                    <div class="status-block">
+                        <div class="status-line"><span class="status-label">Timeline:</span> <span style="color: var(--text-muted);">2023 &ndash; 2024</span></div>
+                        <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Moved on to a different project. The backend work here was a great learning experience for VR networking.</span></div>
+                    </div>
+                </div>
+
+                <div class="project-card hidden" style="padding: 2.5rem;">
+                    <h3 class="cyan" style="font-size: 1.8rem; margin-bottom: 1rem;">Project Day 99</h3>
+                    <div class="meta-tags">
+                        <span class="badge platform">PC</span>
+                        <span class="badge genre">Survival Horror</span>
+                        <span class="badge solo">Solo Project</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A horror prototype I built to test out some heavy logic—specifically advanced AI navigation and complex state machines.</p>
+                    <div class="tech-tags">
+                        <span>AI Systems</span><span>State Machines</span>
+                    </div>
+                    <div class="status-block">
+                        <div class="status-line"><span class="status-label">Timeline:</span> <span style="color: var(--text-muted);">2025</span></div>
+                        <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Lost the project files to repository corruption. It was a tough lesson, but it forced me to lock down my version control and backup protocols moving forward.</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title hidden">Tech Stack</h2>
+            <p class="hidden" style="text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto 3rem; font-size: 1.1rem;">I pick up languages quickly to solve whatever problem is in front of me. Here's what I work with:</p>
+            
+            <div class="skills-grid hidden">
+                <div class="skill-item"><h3>C++</h3></div>
+                <div class="skill-item"><h3>Python</h3></div>
+                <div class="skill-item"><h3>C#</h3></div>
+                <div class="skill-item"><h3>Rust</h3></div>
+                <div class="skill-item"><h3>Java</h3></div>
+                <div class="skill-item"><h3>Lua</h3></div>
+                <div class="skill-item"><h3>JavaScript</h3></div>
+                <div class="skill-item"><h3>Blueprints</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container hidden">
+            <h2 class="section-title">Let's Talk</h2>
+            <p style="color: var(--text-muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1rem;">Need someone to fix your multiplayer replication, migrate your Blueprints to C++, or build out your backend?</p>
+            
+            <p style="color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.2rem; margin-bottom: 0.5rem; font-weight: 700;">Discord</p>
+            <div class="contact-value cyan" style="margin-bottom: 3rem;">thenoskilldev</div>
+            
+            <a href="https://www.youtube.com/@TheNoSkillDev" class="btn" target="_blank">Visit YouTube Channel</a>
+        </div>
+    </section>
+
+    <script>
+        // Fast Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Reduced duration from 500ms to 100ms for a much faster, less laggy follow
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 100, fill: "forwards" });
+        });
+
+        // Scroll Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const hiddenElements = document.querySelectorAll('.hidden');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
