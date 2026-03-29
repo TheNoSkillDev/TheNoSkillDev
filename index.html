@@ -99,6 +99,27 @@
         .hidden { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
         .show { opacity: 1; transform: translateY(0); }
 
+        /* OUTDATED FOOTAGE ALERT STYLE */
+        .outdated-alert {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--primary-cyan);
+            padding: 0.8rem;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--primary-dim);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
         /* NAVIGATION */
         nav {
             position: fixed; top: 0; width: 100%; background: rgba(3, 5, 8, 0.7);
@@ -178,9 +199,6 @@
         .badge.solo { background: rgba(0, 255, 100, 0.1); border: 1px solid #00ff64; color: #00ff64; }
         .badge.team { background: rgba(255, 165, 0, 0.1); border: 1px solid #ffa500; color: #ffa500; }
         .badge.shipped { background: rgba(180, 0, 255, 0.1); border: 1px solid #b400ff; color: #e28cff; }
-        
-        .tech-tags { display: flex; gap: 0.5rem; margin: 1.5rem 0 2rem; flex-wrap: wrap; }
-        .tech-tags span { background: #000; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.75rem; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.05); }
 
         .archived-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; }
 
@@ -231,7 +249,7 @@
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#projects">My Work</a></li>
                 <li><a href="#skills">Tech Stack</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact">Let's Talk</a></li>
             </ul>
         </div>
     </nav>
@@ -251,13 +269,13 @@
             <div class="about-grid">
                 <div class="about-text hidden">
                     <p>I'm a 14-year-old backend and systems programmer. I opened Unreal Engine for the first time when I was 7, and I've been writing code and building game logic ever since. I've spent exactly half my life figuring out how to make software work.</p>
-                    <p>My focus is strictly on the logic side of development. Whether I'm stripping out heavy Blueprint nodes to rewrite them in clean C++, setting up multiplayer replication, or building out server infrastructure, I care about performance.</p>
-                    <p>I don't just drag and drop assets into a scene. I write the core architecture that actually makes the game run.</p>
+                    <p>My focus is strictly on the logic side of development. Whether I'm stripping out heavy Blueprint nodes to rewrite them in clean C++, setting up multiplayer functionality, or building out core architecture, I care about performance.</p>
+                    <p>I don't just drag and drop assets into a scene. I write the core systems that actually make the game run.</p>
                 </div>
                 <div class="stat-card hidden">
                     <h3>7</h3>
                     <p style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; font-weight: 700;">Years Coding</p>
-                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 15px;">Building logic and solving backend problems in UE5 since I was 7.</p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 15px;">Building logic and solving technical problems in UE5 since I was 7.</p>
                 </div>
             </div>
         </div>
@@ -279,10 +297,12 @@
                         <span class="badge solo">Solo Project</span>
                         <span class="badge shipped">Shipped</span>
                     </div>
-                    <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">A solo VR reaction game I built and shipped. The biggest challenge here was writing custom physics-driven hand tracking and optimizing it enough to hit smooth framerates on standard hardware.</p>
-                    <div class="tech-tags">
-                        <span>Unreal Engine 5</span><span>C++</span><span>Physics Programming</span><span>VR Mechanics</span>
+
+                    <div class="outdated-alert">
+                        Notice: This footage is outdated. I am currently working on a gameplay follow-up showcasing the new interaction system and features.
                     </div>
+
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">A solo VR reaction game I built and shipped. The biggest challenge here was writing custom physics-driven hand tracking and optimizing it enough to hit smooth framerates on standard hardware.</p>
                     <a href="https://thenoskilldev.itch.io/palmlock" class="btn" target="_blank">Play on itch.io</a>
                 </div>
             </div>
@@ -297,10 +317,7 @@
                         <span class="badge genre">Survival Horror</span>
                         <span class="badge team">Team Project</span>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A multiplayer survival horror project. I spent my time here building out the client-server integration, handling network replication, and coding the underlying inventory mechanics.</p>
-                    <div class="tech-tags">
-                        <span>Backend Systems</span><span>Inventory Logic</span><span>Multiplayer</span>
-                    </div>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A multiplayer survival horror project. I spent my time here building the core survival systems and the mechanics that make the world interactive.</p>
                     <div class="status-block">
                         <div class="status-line"><span class="status-label">Timeline:</span> <span style="color: var(--text-muted);">2022 &ndash; 2023</span></div>
                         <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Wrapped up work on this to move over to Realm of Combat.</span></div>
@@ -314,13 +331,10 @@
                         <span class="badge genre">Multiplayer Combat</span>
                         <span class="badge team">Team Project</span>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A multiplayer VR combat game. I handled the backend, specifically figuring out the networking infrastructure to make sure physics replicated smoothly across different clients.</p>
-                    <div class="tech-tags">
-                        <span>C++</span><span>Networking</span><span>Client-Server Arch</span>
-                    </div>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A multiplayer VR combat game. I worked on making sure the combat felt responsive and that all players were synced up correctly in the world.</p>
                     <div class="status-block">
                         <div class="status-line"><span class="status-label">Timeline:</span> <span style="color: var(--text-muted);">2023 &ndash; 2024</span></div>
-                        <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Moved on to a different project. The backend work here was a great learning experience for VR networking.</span></div>
+                        <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Moved on to a different project. This was a great experience for learning how to handle world interactions.</span></div>
                     </div>
                 </div>
 
@@ -331,10 +345,7 @@
                         <span class="badge genre">Survival Horror</span>
                         <span class="badge solo">Solo Project</span>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A horror prototype I built to test out some heavy logic—specifically advanced AI navigation and complex state machines.</p>
-                    <div class="tech-tags">
-                        <span>AI Systems</span><span>State Machines</span>
-                    </div>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">A horror prototype I built to test out some complex logic and challenging navigation for a high-intensity survival scenario.</p>
                     <div class="status-block">
                         <div class="status-line"><span class="status-label">Timeline:</span> <span style="color: var(--text-muted);">2025</span></div>
                         <div class="status-line"><span class="status-label">End Reason:</span> <span style="color: var(--text-muted);">Lost the project files to repository corruption. It was a tough lesson, but it forced me to lock down my version control and backup protocols moving forward.</span></div>
@@ -366,7 +377,7 @@
     <section id="contact" class="contact-section">
         <div class="container hidden">
             <h2 class="section-title">Let's Talk</h2>
-            <p style="color: var(--text-muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1rem;">Need someone to fix your multiplayer replication, migrate your Blueprints to C++, or build out your backend?</p>
+            <p style="color: var(--text-muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 1.1rem;">Need someone to build out your core mechanics, migrate your Blueprints to C++, or handle your server logic?</p>
             
             <p style="color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.2rem; margin-bottom: 0.5rem; font-weight: 700;">Discord</p>
             <div class="contact-value cyan" style="margin-bottom: 3rem;">thenoskilldev</div>
@@ -387,7 +398,7 @@
             cursorDot.style.left = `${posX}px`;
             cursorDot.style.top = `${posY}px`;
 
-            // Reduced duration from 500ms to 100ms for a much faster, less laggy follow
+            // Reduced duration from 100ms for a much faster, less laggy follow
             cursorOutline.animate({
                 left: `${posX}px`,
                 top: `${posY}px`
